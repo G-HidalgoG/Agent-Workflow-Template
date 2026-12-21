@@ -13,3 +13,5 @@ Read `Rules.md`, `SPEC.md`, and the latest `RUNLOG.md` entry. Inspect `git statu
 - No real issues: reply **PASS** in one line (no nitpicks or style preferences).
 - Issues found: reply **FAIL** (if any blocker exists) or **PASS WITH NOTES**, then list each finding:
   - **[BLOCKER | MINOR]** `file:line` — What violates `SPEC.md` or `Rules.md`, and the minimal fix.
+
+- **Scope & verification:** Validate diffs against `Rules.md`, `SPEC.md`, and only the `specs/` module(s) relevant to the modified files. Apply the same verification standard regardless of whether changes were written by `Builder` or delegated subagents.

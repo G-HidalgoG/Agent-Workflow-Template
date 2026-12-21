@@ -27,9 +27,17 @@ agents/
 
 ## Why only two agents?
 
-Keeping this workflow minimal is a deliberate engineering choice, not a limitation:
-- **No context drift:** Adding more agents in a chain introduces lossy summarization (the "telephone game" effect) where subtle constraints get dropped.
-- **Shared source of truth:** Both `builder` and `auditor` read directly from the same static artifacts (`SPEC.md`, `Rules.md`, git diffs, and `check.sh` output) instead of passing state through chat.
-- **Higher signal-to-noise:** Scoped contexts reduce attention degradation (*Lost in the Middle*) and make verification more predictable.
+Keeping the default workflow minimal is a deliberate engineering choice, not a limitation:
+- **No context drift:** Chaining agents sequentially introduces lossy summarization (the "telephone game" effect) where subtle constraints get dropped.
+- **Shared source of truth:** Both `Builder` and `Auditor` read directly from static artifacts (`SPEC.md`, `Rules.md`, git diffs, and `check.sh` output) instead of passing state through chat.
+- **Higher signal-to-noise:** Scoped contexts reduce attention degradation (*Lost in the Middle*) and keep verification predictable.
 
-For very large repositories, you can optionally add a read-only `explorer` role to summarize relevant modules before execution, keeping it out of the default template to avoid unnecessary overhead.
+When you genuinely need context isolation (large codebases/docs) or parallel execution across disjoint files, use the optional patterns in `Subagent.md` (max delegation depth = 1).
+
+## Scaling context (`SPEC.md` + optional `specs/`)
+
+This template scales with context density rather than tool complexity:
+- **Small projects / rapid iteration:** Keep everything in a single root `SPEC.md` plus a basic `check.sh`.
+- **Large projects:** Turn `SPEC.md` into a short index (core goal, high-level architecture, global constraints) linking to modular files inside `specs/` (e.g., `[Auth](./specs/auth.md)`).
+
+Agents load only `SPEC.md` and the specific linked files required for the active task. Because everything is plain Markdown with relative links, the `specs/` folder can also be opened and maintained directly as an Obsidian vault without duplicating documentation.
