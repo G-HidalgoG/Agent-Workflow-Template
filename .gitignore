@@ -1,0 +1,15 @@
+# Secrets & local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Obsidian workspace state (uncomment if notes stay local-only)
+.obsidian/
+# planning/
+
+# OS & temp artifacts
+.DS_Store
+Thumbs.db
+*.tmp
