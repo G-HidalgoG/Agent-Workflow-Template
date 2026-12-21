@@ -1,10 +1,11 @@
 # Agent Workflow Template
 
-A lightweight template for working with coding agents (like Claude Code) without the project going off the rails. Keeps your own notes separate from what the agent actually builds from.
+A lightweight template for working with coding agents (Claude Code, Cursor, Codex, etc.) without the project going off the rails. Keeps your own notes separate from what the agent actually builds from.
 
 ```text
 Rules.md                # Base constraints for the agent
 01_Discovery.md         # Initial setup: scope and drafting SPEC.md
+Subagent.md             # Optional patterns for parallel work or isolated context
 check.sh                # Verification script (filled in during Discovery)
 .gitignore              # Default ignores (.env, .obsidian/)
 templates/
@@ -17,10 +18,10 @@ agents/
 
 ## How to use it
 
-1. Copy this repo as your project root. If you have notes (e.g. Obsidian), put them in a `planning/` or `docs/` folder at the root.
+1. Click **Use this template** (or clone this repo) as your project root. If you have notes (e.g. Obsidian), put them in a `planning/` or `docs/` folder at the root.
 2. Tell the agent: `Follow 01_Discovery.md` (mention your notes folder if you're using one). Review and approve `SPEC.md`, `check.sh`, and `.gitignore`.
 3. For each block:
-   - `Follow agents/builder.md and implement Block N.`
+   - `Follow agents/builder.md and implement Block N.` (updates `RUNLOG.md` with progress and decisions).
    - `Follow agents/auditor.md and review Block N.`
    - Fix any blockers before committing.
 4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
