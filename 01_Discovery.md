@@ -1,6 +1,6 @@
 # 01 — Discovery
 
-Read `core/rules.md`. Do **not** write app code, install dependencies, or run spikes during Discovery—validate unverified APIs or libraries in **Block 1** instead. Goal: approved `SPEC.md`, `check.sh`, `.gitignore` edits (if needed), and initial `RUNLOG.md`.
+Read `Rules.md`. Do **not** write app code, install dependencies, or run spikes during Discovery—validate unverified APIs or libraries in **Block 1** instead. Goal: approved `SPEC.md`, `check.sh`, `.gitignore` edits (if needed), and initial `RUNLOG.md`.
 
 ## Entry Modes
 - **Greenfield:** Start from the user's description.
