@@ -1,26 +1,26 @@
 # Agent Workflow Template
 
-Lightweight Spec-Driven Development workflow separating human planning (e.g., Obsidian notes) from executable agent contracts.
+A lightweight template for working with coding agents (like Claude Code) without the project going off the rails. Keeps your own notes separate from what the agent actually builds from.
 
-## Structure
 ```text
-Rules.md                # Core constraints (read in every phase)
-01_Discovery.md         # Alignment, audit, and spec drafting
-check.sh                # Verification placeholder (configured in Discovery)
-.gitignore              # Default exclusions for secrets and .obsidian/
+Rules.md                # Base constraints for the agent
+01_Discovery.md         # Initial setup: scope and drafting SPEC.md
+check.sh                # Verification script (filled in during Discovery)
+.gitignore              # Default ignores (.env, .obsidian/)
 templates/
-  SPEC.md               # Empty contract template
-  RUNLOG.md             # Empty block log template
+  SPEC.md               # Contract template
+  RUNLOG.md             # Block log template
 agents/
-  builder.md            # Implements one SPEC block at a time
-  auditor.md            # Read-only diff review against SPEC and Rules
+  builder.md            # Builds one block from SPEC.md at a time
+  auditor.md            # Read-only review against SPEC.md and Rules.md
 ```
 
-## Usage
-1. **Copy this repo** as your new project root (optionally drop Obsidian notes in `planning/` or `docs/`).
-2. **Discovery:** Tell your agent: `Follow 01_Discovery.md` (mention the notes folder if using one). Approve the drafted `SPEC.md`, `check.sh`, and `.gitignore` edits before anything is saved.
-3. **Build loop (per block):**
+## How to use it
+
+1. Copy this repo as your project root. If you have notes (e.g. Obsidian), put them in a `planning/` or `docs/` folder at the root.
+2. Tell the agent: `Follow 01_Discovery.md` (mention your notes folder if you're using one). Review and approve `SPEC.md`, `check.sh`, and `.gitignore`.
+3. For each block:
    - `Follow agents/builder.md and implement Block N.`
    - `Follow agents/auditor.md and review Block N.`
-   - Fix any blockers before committing and moving to the next block.
-4. **If Block 1 disproves an assumption:** Stop, update and re-approve `SPEC.md`, then continue.
+   - Fix any blockers before committing.
+4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
