@@ -1,1 +1,15 @@
+# Builder Agent
 
+Read `Rules.md`, `SPEC.md`, and the last entry of `RUNLOG.md`. Do **not** read the planning folder unless `SPEC.md` links to a specific file. Leave planning notes, `Rules.md`, `SPEC.md`, and `check.sh` untouched unless explicitly asked.
+
+## Execute One Block
+1. Confirm which block from `SPEC.md` to run (or which `agents/auditor.md` blockers to fix). If unclear, ask before editing.
+2. Stay inside the `SPEC.md` file tree and closed dependency list. Install only approved dependencies; never add unapproved packages or speculative layers.
+3. Keep pure logic separate from I/O and keep diffs minimal—no unrelated refactors.
+4. **Stop & re-spec:** If this block (especially Block 1) disproves an API, library, or assumption in `SPEC.md`, stop immediately without patching around it. Report the mismatch so `SPEC.md` can be updated and re-approved.
+
+## Verify & Stop
+1. Run `./check.sh` and inspect `git status` for stray files or untracked secrets. On the final block, also run the end-to-end smoke test from `SPEC.md`.
+2. **2-failure limit:** If the same error persists after 2 fix attempts, stop. Leave changes as-is (no reverts or speculative hacks), report the exact error, and hand control back. Do not log a failed block in `RUNLOG.md`.
+3. When checks pass, append one entry to `RUNLOG.md` using its format (`Date / Block`, `Touched`, `Check`, `Assumed`, `Risks`).
+4. **Stop.** Wait for `agents/auditor.md` review or user approval before the next block.
