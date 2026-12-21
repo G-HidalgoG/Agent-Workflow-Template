@@ -24,3 +24,12 @@ agents/
    - `Follow agents/auditor.md and review Block N.`
    - Fix any blockers before committing.
 4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
+
+## Why only two agents?
+
+Keeping this workflow minimal is a deliberate engineering choice, not a limitation:
+- **No context drift:** Adding more agents in a chain introduces lossy summarization (the "telephone game" effect) where subtle constraints get dropped.
+- **Shared source of truth:** Both `builder` and `auditor` read directly from the same static artifacts (`SPEC.md`, `Rules.md`, git diffs, and `check.sh` output) instead of passing state through chat.
+- **Higher signal-to-noise:** Scoped contexts reduce attention degradation (*Lost in the Middle*) and make verification more predictable.
+
+For very large repositories, you can optionally add a read-only `explorer` role to summarize relevant modules before execution, keeping it out of the default template to avoid unnecessary overhead.
