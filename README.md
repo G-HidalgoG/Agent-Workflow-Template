@@ -24,8 +24,8 @@ agents/
 2. Tell the agent: `Follow 01_Discovery.md` (mention your notes folder if you're using one). Review and approve `SPEC.md`, `check.sh`, and `.gitignore`.
 3. For each block:
    - `Follow agents/builder.md and implement Block N.` (updates `RUNLOG.md` with progress and decisions).
-   - `Follow agents/auditor.md and review Block N.`
-   - Fix any blockers before committing.
+   - In a new session: `Follow agents/auditor.md and review Block N.`
+   - Fix any blockers, then approve one commit per block.
 4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
 5. For later bugs or features: `Follow 02_Change.md` and describe the change.
 
