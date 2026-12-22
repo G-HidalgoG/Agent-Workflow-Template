@@ -12,5 +12,6 @@ Read `Rules.md` before any task; it holds the project rules. Then follow only th
 For questions or small tasks outside this table, answer or act directly within `Rules.md`. If asked to build before `SPEC.md` exists, say so and propose Discovery.
 
 ## Context Loading
+- If `RUNLOG.md` exists, read its Current State to see where the project stands.
 - Start from `SPEC.md`. If it links to files in `specs/`, open only those the task needs.
 - Do not preload other workflow files, planning notes, or the whole codebase.

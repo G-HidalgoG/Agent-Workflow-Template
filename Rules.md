@@ -15,7 +15,7 @@ Follow these rules strictly on every task. They apply regardless of programming 
 6. **Closed contract (`SPEC.md`):** Do not create new files, change the directory structure, or add dependencies outside `SPEC.md` without prior approval.
 7. **Scoped edits only:** Modify only the requested block. Do not refactor or clean up unrelated code.
 8. **Autonomy by impact:** Decide internal implementation details independently (local names, small helpers, standard error handling) and note relevant choices in `RUNLOG.md`. Ask before proceeding only when ambiguity affects architecture, scope, file structure, dependencies, module interfaces, or trade-offs with significant cost or risk.
-9. **Traceable `RUNLOG.md`:** On closing each block, append 4 brief lines in plain language:
+9. **Traceable `RUNLOG.md`:** On closing each block, rewrite **Current State** (block status, active decisions, open risks) so a new session can continue from it, and append 4 brief lines to the log in plain language:
    - **Touched:** files created or modified.
    - **Check:** `./check.sh` result.
    - **Assumed:** decisions or assumptions made.

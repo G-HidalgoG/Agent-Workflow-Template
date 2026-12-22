@@ -22,5 +22,5 @@ Send one short message with **proposals** (ask only for corrections or vetos), t
 
 ## Approval & Setup
 1. Draft `SPEC.md` (following `templates/SPEC.md`), `check.sh`, and any `.gitignore` edits in one message. Wait for approval.
-2. Once approved: save those files and initialize `RUNLOG.md` (from `templates/RUNLOG.md`), run `chmod +x check.sh && bash -n check.sh`, report missing local CLI tools, and log the initial 4-line entry in `RUNLOG.md`.
+2. Once approved: save those files and initialize `RUNLOG.md` (from `templates/RUNLOG.md`), run `chmod +x check.sh && bash -n check.sh`, report missing local CLI tools, fill in Current State, and log the initial entry in `RUNLOG.md`.
 3. **Stop** and wait for the user to start Block 1 with `agents/builder.md`.
