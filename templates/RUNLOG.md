@@ -1,9 +1,9 @@
 # RUNLOG
 
 ## Current State
-<!-- Rewrite on closing each block; keep under ~30 lines. Remove superseded decisions and resolved risks. -->
-- **Blocks:** [Block 1: todo | in progress | blocked (reason) | done]
-- **Active decisions:** [decision — why, only if it still affects future work]
+<!-- Rewrite on closing each block; keep under ~30 lines. Remove superseded decisions and resolved risks. A block is `done` only after its review passes and the user approves it. -->
+- **Blocks:** [Block 1: todo | in progress | blocked (reason) | in review | done]
+- **Active decisions:** [decision — why; only those that affect other blocks and are not in `SPEC.md` yet. Details of one module go in the log under Assumed]
 - **Open risks:** [what needs attention, or "none"]
 
 ## Log
