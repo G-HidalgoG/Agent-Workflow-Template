@@ -6,6 +6,7 @@ A lightweight template for working with coding agents (Claude Code, Cursor, Code
 AGENTS.md               # Entry point: tells any agent which file to follow
 Rules.md                # Base constraints for the agent
 01_Discovery.md         # Initial setup: scope and drafting SPEC.md
+02_Change.md            # Bugs, features, and spec changes after approval
 check.sh                # Verification script (filled in during Discovery)
 .gitignore              # Default ignores (.env, .obsidian/)
 templates/
@@ -26,6 +27,7 @@ agents/
    - `Follow agents/auditor.md and review Block N.`
    - Fix any blockers before committing.
 4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
+5. For later bugs or features: `Follow 02_Change.md` and describe the change.
 
 ## Compatibility
 
