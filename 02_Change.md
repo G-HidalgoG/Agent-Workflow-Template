@@ -5,7 +5,7 @@ For bugs, features, or contract changes once `SPEC.md` is approved. Read `Rules.
 ## Bug — the code does not do what `SPEC.md` says
 1. Reproduce it with a failing test. If a test is impractical, record the reproduction steps instead.
 2. Apply the smallest fix, within the existing files and dependencies. If it needs more than that, treat it as a contract change.
-3. Follow "Verify & Stop" in `agents/builder.md`, logging it as `Fix: [name]`.
+3. Follow "Verify & Stop" and "Close the Block" in `agents/builder.md`, logging it as `Fix: [name]`.
 
 ## Feature or Contract Change — `SPEC.md` must change
 1. Do not write code yet. Propose only the delta: sections that change, new or modified blocks, and any completed block it affects. Do not rewrite the rest of the spec.

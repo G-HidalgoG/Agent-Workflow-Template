@@ -6,7 +6,7 @@ Read `Rules.md` before any task; it holds the project rules. Then follow only th
 | --- | --- |
 | Start or plan the project (no root `SPEC.md` yet) | `01_Discovery.md` |
 | Fix a bug, add a feature, or change the approved spec | `02_Change.md` |
-| Build a block or fix audit blockers | `agents/builder.md` |
+| Build a block, fix audit blockers, or close an approved block | `agents/builder.md` |
 | Review a block | `agents/auditor.md` |
 | Split work across subagents | `agents/subagent.md` |
 
