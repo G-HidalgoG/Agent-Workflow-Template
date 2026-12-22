@@ -10,7 +10,7 @@ check.sh                # Verification script (filled in during Discovery)
 .gitignore              # Default ignores (.env, .obsidian/)
 templates/
   SPEC.md               # Contract template
-  RUNLOG.md             # Block log template
+  RUNLOG.md             # Current state and block log template
 agents/
   builder.md            # Builds one block from SPEC.md at a time
   auditor.md            # Read-only review against SPEC.md and Rules.md
@@ -51,3 +51,10 @@ This template scales with context density rather than tool complexity:
 - **Large projects:** Turn `SPEC.md` into a short index (core goal, high-level architecture, global constraints) linking to modular files inside `specs/` (e.g., `[Auth](./specs/auth.md)`).
 
 Agents load only `SPEC.md` and the specific linked files required for the active task. Because everything is plain Markdown with relative links, the `specs/` folder can also be opened and maintained directly as an Obsidian vault without duplicating documentation.
+
+## Memory (`RUNLOG.md`)
+
+- **Current State** (top, rewritten each block): block status, decisions still in force, open risks. A new session can continue from here.
+- **Log** (below, append-only): what each block touched and assumed. Old entries move to `RUNLOG_ARCHIVE.md`, which agents search but never load whole.
+
+Why not SQL? Markdown works with any agent, is searchable with `grep`, and shows up in git diffs. A database adds tooling and can drift from the code. If a project ever has thousands of records to query, build an index from the Markdown and keep the Markdown as the source of truth.
