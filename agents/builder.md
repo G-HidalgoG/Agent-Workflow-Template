@@ -5,8 +5,9 @@ Read `Rules.md`, `SPEC.md`, and Current State plus the last entry of `RUNLOG.md`
 ## Execute One Block
 1. Confirm which block from `SPEC.md` to run (or which `agents/auditor.md` blockers to fix). If unclear, or if a block in its `Depends on` is not done, ask before editing.
 2. Stay inside the `SPEC.md` file tree and closed dependency list. Install only approved dependencies; never add unapproved packages or speculative layers.
-3. Keep pure logic separate from I/O and keep diffs minimal—no unrelated refactors.
-4. **Stop & re-spec:** If this block (especially Block 1) disproves an API, library, or assumption in `SPEC.md`, stop immediately without patching around it. Report the mismatch so `SPEC.md` can be updated and re-approved.
+3. If the block has independent subtasks, or the user asked for several independent blocks, check them against `agents/subagent.md` and parallelize only if they qualify. Do sequential work yourself.
+4. Keep pure logic separate from I/O and keep diffs minimal—no unrelated refactors.
+5. **Stop & re-spec:** If this block (especially Block 1) disproves an API, library, or assumption in `SPEC.md`, stop immediately without patching around it. Report the mismatch so `SPEC.md` can be updated and re-approved.
 
 ## Verify & Stop
 1. Run `./check.sh` and inspect `git status` for stray files or untracked secrets. On the final block, also run the end-to-end smoke test from `SPEC.md`.
@@ -16,5 +17,3 @@ Read `Rules.md`, `SPEC.md`, and Current State plus the last entry of `RUNLOG.md`
 
 ## Context
 Start from `SPEC.md`, then read only what the block's `Context` lists. Open anything else only when the work requires it; do not ingest the entire `specs/` folder.
-
-- **Optional delegation:** For large read-only investigations or disjoint parallel subtasks defined in `SPEC.md`, you may spawn subagents following `agents/subagent.md` (max depth = 1). Do not delegate sequential steps.
