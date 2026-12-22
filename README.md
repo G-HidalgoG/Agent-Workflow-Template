@@ -48,9 +48,9 @@ When you genuinely need context isolation (large codebases/docs) or parallel exe
 
 This template scales with context density rather than tool complexity:
 - **Small projects / rapid iteration:** Keep everything in a single root `SPEC.md` plus a basic `check.sh`.
-- **Large projects:** Turn `SPEC.md` into a short index (core goal, high-level architecture, global constraints) linking to modular files inside `specs/` (e.g., `[Auth](./specs/auth.md)`).
+- **Large projects** (`SPEC.md` over ~200 lines or 3+ independent areas)**:** Turn `SPEC.md` into a short index (core goal, high-level architecture, global constraints) linking to modular files inside `specs/` (e.g., `[Auth](./specs/auth.md)`).
 
-Agents load only `SPEC.md` and the specific linked files required for the active task. Because everything is plain Markdown with relative links, the `specs/` folder can also be opened and maintained directly as an Obsidian vault without duplicating documentation.
+Agents load only `SPEC.md` and the files listed in the block's `Context`. Because everything is plain Markdown with relative links, the `specs/` folder can also be opened and maintained directly as an Obsidian vault without duplicating documentation.
 
 ## Memory (`RUNLOG.md`)
 
