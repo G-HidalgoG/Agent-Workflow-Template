@@ -3,6 +3,7 @@
 A lightweight template for working with coding agents (Claude Code, Cursor, Codex, etc.) without the project going off the rails. Keeps your own notes separate from what the agent actually builds from.
 
 ```text
+AGENTS.md               # Entry point: tells any agent which file to follow
 Rules.md                # Base constraints for the agent
 01_Discovery.md         # Initial setup: scope and drafting SPEC.md
 check.sh                # Verification script (filled in during Discovery)
@@ -25,6 +26,14 @@ agents/
    - `Follow agents/auditor.md and review Block N.`
    - Fix any blockers before committing.
 4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
+
+## Compatibility
+
+`AGENTS.md` is the shared entry point, so rules load without naming them in each prompt:
+- **Codex, Cursor, and most coding agents:** read it automatically.
+- **Claude Code:** reads it automatically from v2.1.277 if there is no `CLAUDE.md`. Otherwise, add a `CLAUDE.md` containing `@AGENTS.md`.
+- **Gemini CLI:** set `{ "context": { "fileName": "AGENTS.md" } }` in `.gemini/settings.json`.
+- **Anything else:** start the session with `Read AGENTS.md`.
 
 ## Why only two agents?
 
