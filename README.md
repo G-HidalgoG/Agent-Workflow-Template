@@ -20,14 +20,32 @@ agents/
 
 ## How to use it
 
-1. Click **Use this template** (or clone this repo) as your project root. If you have notes (e.g. Obsidian), put them in a `planning/` or `docs/` folder at the root.
-2. Tell the agent: `Follow 01_Discovery.md` (mention your notes folder if you're using one). Review and approve `SPEC.md`, `check.sh`, and `.gitignore`.
-3. For each block:
-   - `Follow agents/builder.md and implement Block N.` (updates `RUNLOG.md` with progress and decisions).
-   - In a new session: `Follow agents/auditor.md and review Block N.`
-   - Fix any blockers, then approve the block and any decisions `Builder` proposed for `SPEC.md`. It marks the block `done` and commits it.
-4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
-5. For later bugs or features: `Follow 02_Change.md` and describe the change.
+1. **Create the project.** Click **Use this template** (or clone this repo) as your project root. If you have notes (e.g. Obsidian), put them in a `planning/` or `docs/` folder at the root.
+2. **Plan it.** Describe what you want to build, and mention your notes folder if you have one. The agent asks a few questions, then drafts `SPEC.md`, `check.sh`, and `.gitignore` for your approval.
+3. **Repeat for each block:** build it, review it in a **new session**, fix any blockers, and approve it. Approving marks the block `done` and commits it.
+4. **Change it later.** Report bugs or ask for features in plain language. If the spec has to change, you approve that first.
+
+### What to say
+
+| When you want to | Say something like |
+| --- | --- |
+| Start a project | `I want to build X. Start with Discovery.` |
+| Build a block | `Implement Block 2.` |
+| Review it (new session) | `Review Block 2.` |
+| Fix what the review found | `Fix the Block 2 blockers:` and paste the findings |
+| Approve and close it | `Block 2 passed review. I approve it and the proposed SPEC.md text.` |
+| Build in parallel | `Implement Block 3 and split its subtasks across parallel subagents.` |
+| Fix a bug or add a feature | `There is a bug: ...` or `I want to add ...` |
+| Resume another day | `Where did we leave off?` |
+
+If the agent does not pick up the workflow, name the file: `Follow agents/builder.md and implement Block 2.`
+
+### Your part
+
+The agent stops and waits for you when:
+- **The spec needs approval:** check the scope, the file list, and each block's `Done when`.
+- **A block is `in review`:** read the audit result and any text proposed for `SPEC.md`. Approve only what you agree with.
+- **Something does not fit:** an assumption in `SPEC.md` turns out to be wrong, or the same error persists after two fixes. Decide how to proceed before it continues.
 
 ## Compatibility
 
