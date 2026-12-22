@@ -29,7 +29,7 @@ Keep one thin entry point: `[path]`.
 - **External APIs/SDKs:** [service — adapter module that isolates it, or "none"]
 
 ## 5. Blocks
-Build one block at a time, in order. Block 1 validates any unverified API or library.
+Build one block at a time, in order, unless the user asks to run independent blocks in parallel. Block 1 validates any unverified API or library.
 
 ### Block 1 — [Name]
 - **Goal:** [what this block delivers or validates]
