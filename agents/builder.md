@@ -13,7 +13,8 @@ Read `Rules.md`, `SPEC.md`, and Current State plus the last entry of `RUNLOG.md`
 1. Run `./check.sh` and inspect `git status` for stray files or untracked secrets. On the final block, also run the end-to-end smoke test from `SPEC.md`.
 2. **2-failure limit:** If the same error persists after 2 fix attempts, stop. Leave changes as-is (no reverts or speculative hacks), report the exact error, and hand control back. Do not log a failed block; only mark it `blocked` with the reason in Current State.
 3. When checks pass, rewrite Current State in `RUNLOG.md` and append one entry per block using its format. When fixing audit blockers, update that block's entry instead of adding another.
-4. **Stop.** Wait for `agents/auditor.md` review or user approval before the next block.
+4. **Stop** without committing. Wait for `agents/auditor.md` review or user approval.
+5. Once the review passes and the user approves, make one commit per block, then wait for the next request.
 
 ## Context
 Start from `SPEC.md`, then read only what the block's `Context` lists. Open anything else only when the work requires it; do not ingest the entire `specs/` folder.
