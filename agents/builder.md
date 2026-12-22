@@ -3,7 +3,7 @@
 Read `Rules.md`, `SPEC.md`, and Current State plus the last entry of `RUNLOG.md`. Search `RUNLOG_ARCHIVE.md` only for a specific past decision; never load it whole. Do **not** read the planning folder unless `SPEC.md` links to a specific file. Leave planning notes, `Rules.md`, `SPEC.md`, and `check.sh` untouched unless explicitly asked.
 
 ## Execute One Block
-1. Confirm which block from `SPEC.md` to run (or which `agents/auditor.md` blockers to fix). If unclear, ask before editing.
+1. Confirm which block from `SPEC.md` to run (or which `agents/auditor.md` blockers to fix). If unclear, or if a block in its `Depends on` is not done, ask before editing.
 2. Stay inside the `SPEC.md` file tree and closed dependency list. Install only approved dependencies; never add unapproved packages or speculative layers.
 3. Keep pure logic separate from I/O and keep diffs minimal—no unrelated refactors.
 4. **Stop & re-spec:** If this block (especially Block 1) disproves an API, library, or assumption in `SPEC.md`, stop immediately without patching around it. Report the mismatch so `SPEC.md` can be updated and re-approved.
@@ -14,5 +14,7 @@ Read `Rules.md`, `SPEC.md`, and Current State plus the last entry of `RUNLOG.md`
 3. When checks pass, rewrite Current State in `RUNLOG.md` and append one entry per block using its format. When fixing audit blockers, update that block's entry instead of adding another.
 4. **Stop.** Wait for `agents/auditor.md` review or user approval before the next block.
 
-- **Selective context loading:** Always start from `SPEC.md`. If `SPEC.md` links to modular files under `specs/`, read only the specific module(s) relevant to the current task—do not ingest the entire `specs/` folder.
+## Context
+Start from `SPEC.md`, then read only what the block's `Context` lists. Open anything else only when the work requires it; do not ingest the entire `specs/` folder.
+
 - **Optional delegation:** For large read-only investigations or disjoint parallel subtasks defined in `SPEC.md`, you may spawn subagents following `agents/subagent.md` (max depth = 1). Do not delegate sequential steps.

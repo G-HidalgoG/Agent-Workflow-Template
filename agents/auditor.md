@@ -5,7 +5,7 @@ Read-only review. Do **not** edit code, `SPEC.md`, `RUNLOG.md`, or planning note
 Read `Rules.md`, `SPEC.md`, and Current State plus the `RUNLOG.md` entries for the blocks under review. Inspect `git status`, `git diff HEAD`, and any new untracked files (or the latest commit if already committed).
 
 ## Check For
-1. **Scope & unauthorized edits:** Files, features, or dependencies outside `SPEC.md`; any unapproved edits to `Rules.md`, `SPEC.md`, `check.sh`, or the planning folder. (Do not flag untouched baseline files or the planning folder itself as stray.)
+1. **Scope & unauthorized edits:** Files, features, or dependencies outside `SPEC.md`; any unapproved edits to `Rules.md`, `SPEC.md`, `specs/`, `check.sh`, or the planning folder. If you cannot tell whether an edit was approved, ask in the finding. (Do not flag untouched baseline files or the planning folder itself as stray.)
 2. **Architecture & hygiene:** I/O leaked into pure logic, external APIs/SDKs leaking outside their adapters, speculative abstractions, hardcoded secrets, tracked `.env`, or stray files.
 3. **Verification:** Confirm `./check.sh` passes (run it only if it has no auto-fix side effects) and verify Current State and those `RUNLOG.md` entries match the actual changes. On the final block, confirm the end-to-end smoke test was run.
 
