@@ -9,7 +9,7 @@ Read `Rules.md`, `SPEC.md`, and Current State plus the `RUNLOG.md` entries for t
 ## Check For
 1. **Scope & unauthorized edits:** Files, features, or dependencies outside `SPEC.md`; any unapproved edits to `Rules.md`, `SPEC.md`, `specs/`, `check.sh`, or the planning folder. If you cannot tell whether an edit was approved, ask in the finding. (Do not flag untouched baseline files or the planning folder itself as stray.)
 2. **Architecture & hygiene:** I/O leaked into pure logic, external APIs/SDKs leaking outside their adapters, speculative abstractions, hardcoded secrets, tracked `.env`, or stray files.
-3. **Verification:** Confirm `./check.sh` passes (run it only if it has no auto-fix side effects) and verify Current State and those `RUNLOG.md` entries match the actual changes. On the final block, confirm the end-to-end smoke test was run.
+3. **Verification:** Confirm `./check.sh` passes (run it only if it has no auto-fix side effects) and verify Current State and those `RUNLOG.md` entries match the actual changes; the block under review should be `in review`, not `done`. On the final block, confirm the end-to-end smoke test was run.
 4. **Test coverage:** Confirm the tests would fail if the block's `Done when` behavior broke. Flag missing cases, tests that assert nothing meaningful, and tests weakened or skipped to pass.
 
 ## Output
