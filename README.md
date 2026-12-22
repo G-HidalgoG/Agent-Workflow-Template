@@ -25,7 +25,7 @@ agents/
 3. For each block:
    - `Follow agents/builder.md and implement Block N.` (updates `RUNLOG.md` with progress and decisions).
    - In a new session: `Follow agents/auditor.md and review Block N.`
-   - Fix any blockers, then approve one commit per block.
+   - Fix any blockers, then approve the block and any decisions `Builder` proposed for `SPEC.md`. It marks the block `done` and commits it.
 4. If Block 1 breaks an assumption in `SPEC.md`, stop, update the spec, and re-approve before moving on.
 5. For later bugs or features: `Follow 02_Change.md` and describe the change.
 
@@ -55,7 +55,7 @@ Agents load only `SPEC.md` and the files listed in the block's `Context`. Becaus
 
 ## Memory (`RUNLOG.md`)
 
-- **Current State** (top, rewritten each block): block status, decisions still in force, open risks. A new session can continue from here.
+- **Current State** (top, rewritten each block): block status, decisions not yet in `SPEC.md`, open risks. Blocks stay `in review` until you approve them; approved decisions move to `SPEC.md`, so this section stays short. A new session can continue from here.
 - **Log** (below, append-only): what each block touched and assumed. Old entries move to `RUNLOG_ARCHIVE.md`, which agents search but never load whole.
 
 Why not SQL? Markdown works with any agent, is searchable with `grep`, and shows up in git diffs. A database adds tooling and can drift from the code. If a project ever has thousands of records to query, build an index from the Markdown and keep the Markdown as the source of truth.
