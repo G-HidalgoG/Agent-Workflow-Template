@@ -5,7 +5,6 @@ A lightweight template for working with coding agents (Claude Code, Cursor, Code
 ```text
 Rules.md                # Base constraints for the agent
 01_Discovery.md         # Initial setup: scope and drafting SPEC.md
-Subagent.md             # Optional patterns for parallel work or isolated context
 check.sh                # Verification script (filled in during Discovery)
 .gitignore              # Default ignores (.env, .obsidian/)
 templates/
@@ -14,6 +13,7 @@ templates/
 agents/
   builder.md            # Builds one block from SPEC.md at a time
   auditor.md            # Read-only review against SPEC.md and Rules.md
+  subagent.md           # Optional patterns for parallel work or isolated context
 ```
 
 ## How to use it
@@ -33,7 +33,7 @@ Keeping the default workflow minimal is a deliberate engineering choice, not a l
 - **Shared source of truth:** Both `Builder` and `Auditor` read directly from static artifacts (`SPEC.md`, `Rules.md`, git diffs, and `check.sh` output) instead of passing state through chat.
 - **Higher signal-to-noise:** Scoped contexts reduce attention degradation (*Lost in the Middle*) and keep verification predictable.
 
-When you genuinely need context isolation (large codebases/docs) or parallel execution across disjoint files, use the optional patterns in `Subagent.md` (max delegation depth = 1).
+When you genuinely need context isolation (large codebases/docs) or parallel execution across disjoint files, use the optional patterns in `agents/subagent.md` (max delegation depth = 1).
 
 ## Scaling context (`SPEC.md` + optional `specs/`)
 

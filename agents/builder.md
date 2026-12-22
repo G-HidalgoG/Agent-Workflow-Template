@@ -15,4 +15,4 @@ Read `Rules.md`, `SPEC.md`, and the last entry of `RUNLOG.md`. Do **not** read t
 4. **Stop.** Wait for `agents/auditor.md` review or user approval before the next block.
 
 - **Selective context loading:** Always start from `SPEC.md`. If `SPEC.md` links to modular files under `specs/`, read only the specific module(s) relevant to the current task—do not ingest the entire `specs/` folder.
-- **Optional delegation:** For large read-only investigations or disjoint parallel subtasks defined in `SPEC.md`, you may spawn subagents following `Subagent.md` (max depth = 1). Do not delegate sequential steps.
+- **Optional delegation:** For large read-only investigations or disjoint parallel subtasks defined in `SPEC.md`, you may spawn subagents following `agents/subagent.md` (max depth = 1). Do not delegate sequential steps.

@@ -1,8 +1,3 @@
----
-
-### `templates/RUNLOG.md`
-
-```markdown
 # RUNLOG
 
 Append one 4-line entry per closed block. Keep entries brief and in plain language.

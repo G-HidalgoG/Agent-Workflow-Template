@@ -4,8 +4,9 @@ The default workflow stays two-agent (`Builder` + `Auditor`). Spawn subagents **
 
 ## Hard Constraints
 - **Max delegation depth = 1:** Only `Builder` (or the user) spawns subagents. Subagents must not spawn other subagents.
+- **Keep spawns low:** Do not delegate work you can finish in a few tool calls, and do not use subagents to double-check your own work. If one subagent is enough, use one.
 - **Selective source of truth:** Subagents read `Rules.md`, `SPEC.md`, and only the specific `specs/` files linked for their task—never the entire documentation folder.
-- **Global gate still applies:** All changes made by subagents must pass `check.sh` and `Auditor.md` before completion.
+- **Global gate still applies:** All changes made by subagents must pass `check.sh` and `agents/auditor.md` before completion.
 
 ## Allowed Patterns
 

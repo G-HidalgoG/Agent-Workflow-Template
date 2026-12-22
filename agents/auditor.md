@@ -10,6 +10,8 @@ Read `Rules.md`, `SPEC.md`, and the latest `RUNLOG.md` entry. Inspect `git statu
 3. **Verification:** Confirm `./check.sh` passes (run it only if it has no auto-fix side effects) and verify the latest `RUNLOG.md` entry matches the actual changes. On the final block, confirm the end-to-end smoke test was run.
 
 ## Output
+Report every real violation or bug you find, including minor or uncertain ones (say when you are unsure); severity labels do the filtering.
+
 - No real issues: reply **PASS** in one line (no nitpicks or style preferences).
 - Issues found: reply **FAIL** (if any blocker exists) or **PASS WITH NOTES**, then list each finding:
   - **[BLOCKER | MINOR]** `file:line` — What violates `SPEC.md` or `Rules.md`, and the minimal fix.
