@@ -1,9 +1,16 @@
 # RUNLOG
 
-Append one 4-line entry per closed block. Keep entries brief and in plain language.
+## Current State
+<!-- Rewrite on closing each block; keep under ~30 lines. Remove superseded decisions and resolved risks. -->
+- **Blocks:** [Block 1: todo | in progress | blocked (reason) | done]
+- **Active decisions:** [decision — why, only if it still affects future work]
+- **Open risks:** [what needs attention, or "none"]
 
-## Entry Format
-- **Date / Block:** [YYYY-MM-DD — Block X]
+## Log
+Append one entry per closed block or fix: a heading plus 4 brief lines in plain language. When the log exceeds ~15 entries, move the oldest to `RUNLOG_ARCHIVE.md`, after making sure any decision still in force is in Current State.
+
+### Entry Format
+- **Date / Block:** [YYYY-MM-DD — Block X or Fix: name]
 - **Touched:** [files created or modified]
 - **Check:** [`./check.sh` result]
 - **Assumed:** [decisions or assumptions made]

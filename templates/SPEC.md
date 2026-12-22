@@ -9,7 +9,7 @@
 - **Out of scope:** [Explicitly excluded features for v1]
 
 ## 2. Allowed Baseline & Minimal File Tree
-Workflow files allowed by default (do not flag in audits): `AGENTS.md`, `Rules.md`, `01_Discovery.md`, `templates/`, `agents/`, `RUNLOG.md`, `check.sh`, `.gitignore`, `specs/` (optional), and any planning folder (e.g., `planning/` or `docs/`).
+Workflow files allowed by default (do not flag in audits): `AGENTS.md`, `Rules.md`, `01_Discovery.md`, `templates/`, `agents/`, `RUNLOG.md`, `RUNLOG_ARCHIVE.md`, `check.sh`, `.gitignore`, `specs/` (optional), and any planning folder (e.g., `planning/` or `docs/`).
 
 ```text
 [minimal directory tree for application code and tests]
