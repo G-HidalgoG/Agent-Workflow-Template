@@ -15,12 +15,12 @@ Send one short message, then **stop and wait**. Resolve contradictions before Ro
 
 ## Round 2 — Contract & Checks
 Send one short message with **proposals** (ask only for corrections or vetos), then **stop and wait**:
-1. **Modules & I/O split:** Propose simple inputs/outputs, logic vs. I/O modules, and a thin entry point.
+1. **Modules & I/O split:** Propose simple inputs/outputs, logic vs. I/O modules, and a thin entry point. Keep a single `SPEC.md` unless it would exceed ~200 lines or cover 3+ independent areas; then propose an index plus one `specs/` file per area.
 2. **Dependencies vs. adapters:** Separate proposed core libraries from external APIs/SDKs to isolate.
 3. **Privacy & `.gitignore`:** Confirm `.env`, sensitive data, and whether `.obsidian/` or private notes stay ignored.
 4. **`check.sh` & Block 1:** Propose minimal stack checks (syntax/lint, type check if useful, tests) and flag any unverified integration for Block 1.
 
 ## Approval & Setup
-1. Draft `SPEC.md` (following `templates/SPEC.md`), `check.sh`, and any `.gitignore` edits in one message. Wait for approval.
+1. Draft `SPEC.md` (plus any agreed `specs/` files, following `templates/SPEC.md`), `check.sh`, and any `.gitignore` edits in one message. Wait for approval.
 2. Once approved: save those files and initialize `RUNLOG.md` (from `templates/RUNLOG.md`), run `chmod +x check.sh && bash -n check.sh`, report missing local CLI tools, fill in Current State, and log the initial entry in `RUNLOG.md`.
 3. **Stop** and wait for the user to start Block 1 with `agents/builder.md`.
