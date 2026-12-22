@@ -16,6 +16,8 @@ Workflow files allowed by default (do not flag in audits): `AGENTS.md`, `Rules.m
 ```
 
 ## 3. Modules & Contracts
+<!-- If this file exceeds ~200 lines or covers 3+ independent areas, move the detail to specs/ and keep an index here, one line each:
+- [Auth](./specs/auth.md) — what it covers; read when touching login or sessions -->
 Keep one thin entry point: `[path]`.
 
 | Module | Type (logic / I/O) | Input | Output |
@@ -31,6 +33,8 @@ Build one block at a time, in order. Block 1 validates any unverified API or lib
 
 ### Block 1 — [Name]
 - **Goal:** [what this block delivers or validates]
+- **Depends on:** [earlier blocks it needs, or "none"]
+- **Context:** [`specs/` files and existing modules to read, or "this file only"]
 - **Files:** [files created or modified]
 - **Done when:** [observable condition, besides `./check.sh` passing]
 - **Parallel subtasks (optional):** [independent subtasks with disjoint file lists, or "none"]
