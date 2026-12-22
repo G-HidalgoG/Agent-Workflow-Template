@@ -36,7 +36,7 @@ Build one block at a time, in order, unless the user asks to run independent blo
 - **Depends on:** [earlier blocks it needs, or "none"]
 - **Context:** [`specs/` files and existing modules to read, or "this file only"]
 - **Files:** [files created or modified]
-- **Done when:** [observable condition, besides `./check.sh` passing]
+- **Done when:** [observable behavior the tests must cover, besides `./check.sh` passing]
 - **Parallel subtasks (optional):** [independent subtasks with disjoint file lists, or "none"]
 
 ## 6. Final Smoke Test
