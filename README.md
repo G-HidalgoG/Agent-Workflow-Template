@@ -14,7 +14,7 @@ templates/
 agents/
   builder.md            # Builds one block from SPEC.md at a time
   auditor.md            # Read-only review against SPEC.md and Rules.md
-  subagent.md           # Optional patterns for parallel work or isolated context
+  subagent.md           # When and how to run work in parallel
 ```
 
 ## How to use it
@@ -35,14 +35,13 @@ agents/
 - **Gemini CLI:** set `{ "context": { "fileName": "AGENTS.md" } }` in `.gemini/settings.json`.
 - **Anything else:** start the session with `Read AGENTS.md`.
 
-## Why only two agents?
+## When to use more agents
 
-Keeping the default workflow minimal is a deliberate engineering choice, not a limitation:
-- **No context drift:** Chaining agents sequentially introduces lossy summarization (the "telephone game" effect) where subtle constraints get dropped.
-- **Shared source of truth:** Both `Builder` and `Auditor` read directly from static artifacts (`SPEC.md`, `Rules.md`, git diffs, and `check.sh` output) instead of passing state through chat.
-- **Higher signal-to-noise:** Scoped contexts reduce attention degradation (*Lost in the Middle*) and keep verification predictable.
+`Builder` and `Auditor` are the base because building and reviewing benefit from separate contexts. Beyond that there is no fixed number: extra agents must earn their cost.
+- **Worth it:** 2+ substantial, independent tasks with disjoint files and fixed interfaces, or a large investigation that reduces to a short summary.
+- **Not worth it:** small or sequential work, role-playing (architect, PM, critic), or agents debating each other. Each handoff loses detail and spends tokens.
 
-When you genuinely need context isolation (large codebases/docs) or parallel execution across disjoint files, use the optional patterns in `agents/subagent.md` (max delegation depth = 1).
+Subagents get a closed brief, return a short result, and never talk to each other; the main agent integrates and runs `check.sh` once. All agents work from the same files (`SPEC.md`, `Rules.md`, git diffs) rather than passing state through chat. See `agents/subagent.md`.
 
 ## Scaling context (`SPEC.md` + optional `specs/`)
 
