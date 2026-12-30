@@ -1,6 +1,23 @@
 # Agent Workflow Template
 
-A lightweight template for working with coding agents (Claude Code, Cursor, Codex, etc.) without the project going off the rails. Keeps your own notes separate from what the agent actually builds from.
+Plain Markdown files that make a coding agent (Claude Code, Cursor, Codex, etc.) work from a written spec, in small blocks, with an independent review of each one.
+
+```text
+SPEC.md  ->  build one block  ->  check.sh  ->  review in a new session  ->  you approve  ->  commit
+   ^                                                      |
+   |________  you approve any change of the spec  ________|
+```
+
+- **The spec comes first.** The agent asks, drafts `SPEC.md`, and waits for your approval. Each block says when it is done.
+- **The one who builds does not review.** The review runs in a new session that has not seen the work. It reads the spec and the code, and does not edit.
+- **Tests are needed, but not enough.** `check.sh` must pass before the review, and the review looks for what the tests miss.
+- **You decide.** No block is closed and no spec changes without your approval.
+
+**A real case:** [F1_Sim](https://github.com/G-HidalgoG/F1_Sim), a race simulator, was built with it. In one block, all the tests passed and the review still found two errors in the core. The log is in its [`RUNLOG.md`](https://github.com/G-HidalgoG/F1_Sim/blob/main/RUNLOG.md).
+
+**Its cost:** reviews and approvals take time and tokens, so for a script of an afternoon it is too much. It has not been measured against working without it.
+
+## Files
 
 ```text
 AGENTS.md               # Entry point: tells any agent which file to follow
